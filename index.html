@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>靖亮時光</title>
+<link rel="icon" type="image/png" href="logo192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and trustworthy, like a friendly neighbourhood health counter
+   IDEA a marigold field: commercial lutein is extracted from marigold petals, greens are where food lutein lives
+   PICTURE a big marigold whose 20 petals light up as the day's lutein (0.5 mg each) adds up toward 10 mg
+   COLOUR white ground, spinach green bands, marigold orange accent; night is deep leaf green
+   TYPE Noto Sans TC 900 display + Noto Sans TC text
+   LAYOUT laptop: food steppers left, flower right in one green band; phone: title, flower, steppers, sticky total */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1813);--ink:light-dark(#18241c,#ecf2ea);--mute:light-dark(#4d5d52,#a9b8ad);--green:light-dark(#1f5e3b,#16402a);--green2:light-dark(#e7f1e9,#16261d);--gold:#f2a20c;--orange:light-dark(#d9480f,#ff8a4c);--line:light-dark(#d6e3d9,#2a3d31);--card:light-dark(#ffffff,#13211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:900}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);max-width:62ch;margin-bottom:24px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:4px 16px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:500;color:var(--mute);padding:6px 2px}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.line{background:#06c755;color:#fff}
+.buy{background:var(--orange);color:#fff}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.hero{background:var(--green);color:#f4faf3}
+.hero .lead{color:#cfe3d3}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:8px}
+.foods{display:grid;gap:8px}
+.food{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px 8px 16px}
+.food.supp{background:rgba(242,162,12,.22);border-color:#f2a20c}
+.food b{display:block;font-size:16px}
+.food small{color:#bcd6c2;font-size:13px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 22px/1 inherit;cursor:pointer}
+.step button:hover{background:rgba(255,255,255,.28)}
+.step output{width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.result{position:sticky;top:84px;text-align:center}
+.flower{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;display:block}
+.petal{transition:fill .35s}
+.verdict{font-size:18px;font-weight:700;margin:6px auto 4px;max-width:30ch}
+.ref{font-size:13px;color:#bcd6c2;margin-bottom:16px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tools2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tools2 button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;min-height:44px;padding:0 16px;font:500 15px/1 inherit;font-family:inherit;cursor:pointer}
+.bar{display:none}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+.hero .sample{color:#bcd6c2}
+.habit{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hgrid{display:grid;gap:10px}
+.hrow{display:grid;grid-template-columns:minmax(7.5em,1.3fr) repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.hrow.head span{font-size:13px;color:var(--mute);text-align:center}
+.hlabel{font-weight:700;font-size:15px;line-height:1.3}
+.hcell{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:0;transition:background .2s}
+.hcell:hover{border-color:var(--gold)}
+.hcell.on{background:var(--gold);border-color:var(--gold)}
+.hcell.on.jl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-5px}
+.hcell.on.jr{border-top-right-radius:0;border-bottom-right-radius:0}
+.report{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rnum b{font-size:clamp(44px,6vw,64px);font-weight:900;line-height:1;color:var(--orange)}
+.rnum span{font-size:18px;color:var(--mute);margin-left:4px}
+.rbar{height:12px;border-radius:6px;background:var(--green2);margin:12px 0 16px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.rtip{background:var(--green2);border-radius:12px;padding:12px 14px;font-size:15px}
+.copied{font-size:14px;color:var(--green);margin-top:10px}
+.linkbtn{background:none;border:0;padding:4px;color:var(--orange);font:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.search{width:100%;max-width:360px;font:16px inherit;font-family:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mute);font-weight:500}
+th button{all:unset;cursor:pointer;color:inherit;font-weight:500}
+th button:focus-visible{outline:3px solid var(--gold)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:10px;border-radius:5px;background:var(--green2);overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.timer{background:var(--green2);border-radius:20px;padding:24px;text-align:center}
+.ring{width:220px;height:220px;margin:0 auto;display:block}
+.tmode{font-weight:700;font-size:18px;margin-top:6px}
+.tbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tbtns .btn{background:var(--green);color:#fff}
+.tbtns .ghost{background:transparent;color:var(--ink)}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.art{border-top:3px solid var(--gold);padding-top:14px}
+.art p{color:var(--mute);font-size:16px}
+.alt{background:var(--green2)}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bottle{width:100%;max-width:300px;height:auto;margin:0 auto;display:block;border-radius:10px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.promo{position:relative;border:2px solid var(--gold);border-radius:18px;padding:20px 20px 18px;margin:0 0 20px;background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.ptag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.promo h3{font-size:22px}
+.pwho{color:var(--mute);font-size:15px;margin-bottom:6px}
+.promo ul{margin:0 0 10px;padding-left:1.2em}
+.promo li{margin:2px 0;font-weight:500}
+.pcalc{font-size:15px;background:var(--card);border-radius:10px;padding:8px 12px}
+.pdate{font-size:13px;color:var(--mute)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 14px}
+.price b{font-size:clamp(30px,4vw,40px);font-weight:900;color:var(--orange);white-space:nowrap}
+.price span{color:var(--mute);white-space:nowrap}
+.price p{margin:0;font-size:15px;color:var(--mute)}
+.price a{color:var(--orange);font-weight:700}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.spec b{display:block;font-size:24px;font-weight:900;white-space:nowrap}
+.spec span{font-size:14px;color:var(--mute)}
+.join{background:var(--green);color:#f4faf3;text-align:center}
+.join .lead{color:#cfe3d3;margin-inline:auto}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer p{max-width:900px}
+@media(max-width:900px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hrow{grid-template-columns:repeat(7,minmax(0,1fr))}.hrow .hlabel{grid-column:1/-1;margin-top:4px}.hrow.head>span:first-child{display:none}}
+@media(max-width:760px){.habit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.calc,.split,.prod{grid-template-columns:minmax(0,1fr)}.calc .result{order:-1;position:static}.flower{max-width:300px}.nav nav{order:3;width:100%}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--green);color:#fff;border-top:1px solid rgba(255,255,255,.2)}.bar b{font-size:20px;white-space:nowrap}body{padding-bottom:64px}}
+@media(max-width:600px){.arts{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 4px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><img src="logo96.png" srcset="logo96.png 1x, logo192.png 2x" width="40" height="40" alt="">靖亮時光</a>
+    <nav aria-label="主選單"><a href="#calc">攝取量計算</a><a href="#habit">7 天打卡</a><a href="#foods">食物查詢</a><a href="#timer">護眼計時</a><a href="#learn">小知識</a><a href="#product">產品推薦</a></nav>
+    <a class="btn line js-line" data-track="nav_line" href="#">加入 LINE</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero" id="calc">
+  <div class="wrap">
+    <h1>你今天吃進多少葉黃素？</h1>
+    <p class="lead">選出今天吃過的食物和份量，花朵會一片一片亮起來。每片花瓣代表 0.5 mg。</p>
+    <div class="calc">
+      <div>
+        <div class="foods" id="foodList"></div>
+        <div class="tools2"><button type="button" id="preset1">上班族外食日</button><button type="button" id="preset3">外食日＋1 顆小亮亮S</button><button type="button" id="preset2">多蔬菜的一天</button><button type="button" id="reset">全部清除</button></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <svg class="flower" id="flower" viewBox="0 0 400 400" role="img" aria-label="今日葉黃素攝取量花朵圖"></svg>
+        <p class="verdict" id="verdict"></p>
+        <p class="ref">一般常見參考量為每日 6～10 mg，花朵上的白點是 6 mg 的位置</p>
+        <div class="cta"><a class="btn line js-line" data-track="calc_line" href="#">加 LINE 領護眼飲食建議</a><a class="btn ghost" href="#product" data-track="calc_product">看補充品</a></div>
+      </div>
+    </div>
+    <p class="sample">食物數值為約略值，實際含量會因品種與烹調方式不同。</p>
+  </div>
+</section>
+
+<section class="band alt" id="habit">
+  <div class="wrap">
+    <h2>7 天護眼習慣打卡</h2>
+    <p class="lead">每天做到就點一下，連續的格子會連成一條線。7 天後看看自己的護眼習慣報告。</p>
+    <div class="habit">
+      <div class="hgrid" id="hgrid"></div>
+      <aside class="report" aria-live="polite">
+        <div class="rnum"><b id="rDone">0</b><span>／35 格</span></div>
+        <div class="rbar"><i id="rBar"></i></div>
+        <p id="rBest"></p>
+        <p id="rTip" class="rtip"></p>
+        <div class="cta" style="justify-content:flex-start"><button class="btn buy" type="button" id="rCopy">複製我的報告</button><a class="btn line js-line" data-track="habit_line" href="#">加 LINE 領下週建議</a></div>
+        <p class="copied" id="rCopied" hidden>已複製，可以貼到 LINE 分享給朋友。</p>
+      </aside>
+    </div>
+    <p class="sample" id="hSample">目前顯示的是範例紀錄。<button type="button" id="hClear" class="linkbtn">清除，從第 1 天開始</button></p>
+  </div>
+</section>
+
+<section class="band" id="foods">
+  <div class="wrap split">
+    <div>
+      <h2>哪些食物葉黃素最多？</h2>
+      <p class="lead">深綠色蔬菜遙遙領先。點欄位標題可以排序。</p>
+      <label for="q" class="hide-s" style="display:block;font-size:14px;color:var(--mute);margin-bottom:4px">搜尋食物</label>
+      <input id="q" class="search" type="search" placeholder="例如：菠菜、蛋" autocomplete="off">
+      <div class="scroll">
+        <table>
+          <thead><tr><th><button type="button" data-k="name">食物</button></th><th class="n"><button type="button" data-k="per100">每 100 g</button></th><th class="n"><button type="button" data-k="serv">每份</button></th><th class="hide-s">相對含量</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="sample">單位 mg，葉黃素加玉米黃素。來源：USDA FoodData Central，約略值。</p>
+    </div>
+    <div id="timer">
+      <div class="timer">
+        <h3>20-20-20 護眼計時器</h3>
+        <p style="color:var(--mute);font-size:15px">每看螢幕 20 分鐘，就看 20 英尺（約 6 公尺）外的地方 20 秒。</p>
+        <svg class="ring" id="ring" viewBox="0 0 220 220" role="img" aria-label="倒數計時"></svg>
+        <div class="tmode" id="tmode">專心工作中</div>
+        <div class="tbtns"><button class="btn" type="button" id="tStart">開始</button><button class="btn ghost" type="button" id="tReset">重設</button><button class="btn ghost" type="button" id="tDemo">快速示範</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="learn">
+  <div class="wrap">
+    <h2>葉黃素小知識</h2>
+    <p class="lead">吃之前先弄懂這幾件事，比較不會買錯、吃錯。</p>
+    <div class="arts">
+      <article class="art"><h3>葉黃素是什麼？</h3><p>葉黃素屬於類胡蘿蔔素，集中在眼睛視網膜的黃斑部。人體無法自行合成，只能從飲食或補充品取得。市售補充品多半萃取自萬壽菊。</p></article>
+      <article class="art"><h3>怎麼吃比較好？</h3><p>葉黃素是脂溶性營養素，飯後吃或和含油脂的食物一起吃，吸收比較好。重點是每天持續，而不是一次吃很多。</p></article>
+      <article class="art"><h3>哪些人可以多留意？</h3><p>長時間看螢幕的上班族和學生、年長者，以及平常很少吃深綠色蔬菜的人。孕婦、哺乳中、正在服藥或有眼疾的人，請先詢問醫師或藥師。</p></article>
+      <article class="art"><h3>補充品怎麼挑？</h3><p>先看營養標示上的「葉黃素 ○ 毫克」，不是看萃取物重量，再和飲食加起來算，一般參考量是每日 6～10 mg。也可以看有沒有搭配玉米黃素等複方，以及過敏原標示。</p></article>
+      <article class="art"><h3>吃越多越好嗎？</h3><p>不是。長期大量攝取可能讓皮膚偏黃，停用後會恢復。照產品標示份量吃就好。吸菸者選擇含 β-胡蘿蔔素的產品前，建議先詢問醫師或藥師。</p></article>
+      <article class="art"><h3>食物還是補充品？</h3><p>先從飲食開始，一碗煮熟的菠菜就有約 11 mg。如果常外食、蔬菜吃得少，補充品是方便的選擇，但不能取代均衡飲食。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="product">
+  <div class="wrap prod">
+    <img class="bottle" src="product.jpg" width="600" height="1019" alt="小亮亮S 產品包裝正面" loading="lazy">
+    <div>
+      <h2>小亮亮S 葉黃素</h2>
+      <p class="lead">一顆膠囊結合葉黃素、玉米黃素、紅藻（含蝦紅素）、智利酒果、山桑子、黑醋栗、藍莓、鋅酵母與 DHA 藻油等多種原料。平時每天 1 顆，搭配開水食用。</p>
+      <div class="specs">
+        <div class="spec"><b>3 mg</b><span>葉黃素／每顆</span></div>
+        <div class="spec"><b>0.3 mg</b><span>鋅／每顆</span></div>
+        <div class="spec"><b>30 顆</b><span>一盒</span></div>
+        <div class="spec"><b>1～4 顆</b><span>每日，依需求</span></div>
+      </div>
+      <div class="scroll"><table class="stack" style="margin-bottom:16px">
+        <thead><tr><th>情況</th><th class="n">每日</th><th class="n">葉黃素</th></tr></thead>
+        <tbody><tr><td>平時保養</td><td class="n">1 顆</td><td class="n">3 mg</td></tr><tr><td>加強保養</td><td class="n">2 顆</td><td class="n">6 mg</td></tr><tr><td>加強調整</td><td class="n">4 顆</td><td class="n">12 mg</td></tr></tbody>
+      </table></div>
+      <div class="promo" id="promo" hidden>
+        <div class="ptag">本月優惠</div>
+        <h3 id="pTitle"></h3>
+        <p class="pwho" id="pWho"></p>
+        <ul id="pPerks"></ul>
+        <p class="pcalc" id="pCalc"></p>
+        <p class="pdate" id="pDate"></p>
+        <a class="btn buy js-buy" data-track="promo_buy" href="#">用我的連結註冊首購</a>
+      </div>
+      <div class="price"><div><b>NT$1,050</b><span>／盒（30 顆）</span></div><p>平時每天 1 顆，一天約 35 元。多盒購買另有優惠，<a class="js-line" data-track="price_line" href="#">歡迎 LINE 詢問</a>。</p></div>
+      <p style="font-size:15px;color:var(--mute)">注意事項：一日不超過 4 顆。本產品含少量牛奶，對牛奶過敏者不適合食用。如有特殊體質，請洽詢醫療人員。</p>
+      <div class="cta" style="justify-content:flex-start"><a class="btn buy js-buy" data-track="product_buy" href="#">前往購買</a><a class="btn ghost js-line" data-track="product_line" href="#">先問問題</a></div>
+      <p class="sample">產品資訊依包裝營養標示整理。</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band join">
+  <div class="wrap">
+    <h2>想知道自己該怎麼吃？</h2>
+    <p class="lead">加入 LINE 好友，每週收到一則護眼小知識，也可以一對一問我問題。</p>
+    <div class="cta"><a class="btn line js-line" data-track="footer_line" href="#">加入 LINE 好友</a><a class="btn buy js-buy" data-track="footer_buy" href="#">前往購買</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>靖亮時光</b>　LINE 官方帳號：@esi6806b</p>
+  <p>本站內容僅供一般保健知識參考，不能取代醫師的診斷與治療。若有眼睛不適，請就醫檢查。食物數值來源：USDA FoodData Central。產品資訊依包裝營養標示。</p>
+</footer>
+
+<div class="bar" aria-hidden="true"><span>今日約 <b id="barTotal">0 mg</b></span><a class="btn line js-line" data-track="bar_line" href="#" style="min-height:40px;padding:0 14px;font-size:15px">領取建議</a></div>
+
+<script>
+{
+/* ===== 改這裡就好 ===== */
+const CONFIG={
+  REF_LINK:'https://www.tung-sin.com/Product/ShareLine/05b166312a6692e37d4aa1505e4e699d', // 公司專屬分享連結
+  LINE_LINK:'https://lin.ee/dTMRMJt', // LINE 官方帳號加好友連結
+  LOW:6,                 // 一般參考量下限 mg
+  TARGET:10,             // 一般參考量上限 mg
+  CAPS_MG:3              // 小亮亮S 每顆葉黃素 mg（包裝營養標示）
+};
+/* ===== 每月優惠：每個月改這裡 ===== */
+const PROMO={
+  title:'12 月新會員首購禮',
+  who:'官網註冊會員，首次購買 4 盒',
+  perks:['約 91 折優惠','加送正貨 1 盒（其中 1 盒享 14 天滿意保證）','免運費'],
+  start:'2026-12-01', end:'2026-12-31',
+  boxes:4, discount:0.91, gift:1    // 用來估算平均每盒價格；不想顯示就把 discount 改成 0
+};
+/* ================================= */
+/* ====================== */
+
+const track=(name)=>{try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'click_'+name});if(typeof window.gtag==='function')window.gtag('event',name);}catch(e){}};
+document.querySelectorAll('.js-buy').forEach(a=>{a.href=CONFIG.REF_LINK;a.target='_blank';a.rel='noopener';});
+document.querySelectorAll('.js-line').forEach(a=>{a.href=CONFIG.LINE_LINK;a.target='_blank';a.rel='noopener';});
+document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.track)));
+{
+  const today=new Date();const ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const box=document.getElementById('promo');
+  if(PROMO&&ymd>=PROMO.start&&ymd<=PROMO.end){
+    document.getElementById('pTitle').textContent=PROMO.title;
+    document.getElementById('pWho').textContent=PROMO.who;
+    const ul=document.getElementById('pPerks');PROMO.perks.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.appendChild(li);});
+    const calc=document.getElementById('pCalc');
+    if(PROMO.discount>0){const pay=Math.round(1050*PROMO.boxes*PROMO.discount);const per=Math.round(pay/(PROMO.boxes+PROMO.gift));calc.textContent=`估算：付約 NT$${pay.toLocaleString()} 拿到 ${PROMO.boxes+PROMO.gift} 盒，平均每盒約 NT$${per.toLocaleString()}，每天 1 顆約 ${Math.round(per/30)} 元。實際金額以官網結帳為準。`;}else{calc.hidden=true;}
+    const f=d=>d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1/$2/$3');
+    document.getElementById('pDate').textContent=`活動時間：${f(PROMO.start)}～${f(PROMO.end)}。公司保留修改、變更、暫停或終止活動的權利，以官網公告為準。`;
+    box.hidden=false;
+  }
+}
+
+// 食物資料：每 100 g mg、每份 g、份量說明、是否列入計算器
+const FOODS=[
+  {id:'kale',name:'羽衣甘藍（煮熟）',per100:18.2,g:100,unit:'碗',calc:true},
+  {id:'spinach',name:'菠菜（煮熟）',per100:11.3,g:100,unit:'碗',calc:true},
+  {id:'romaine',name:'蘿蔓萵苣（生）',per100:2.3,g:100,unit:'份',calc:true},
+  {id:'peas',name:'豌豆（煮熟）',per100:2.5,g:80,unit:'份',calc:false},
+  {id:'zucchini',name:'櫛瓜',per100:2.1,g:100,unit:'碗',calc:true},
+  {id:'pistachio',name:'開心果',per100:2.9,g:30,unit:'把',calc:true},
+  {id:'pumpkin',name:'南瓜',per100:1.5,g:100,unit:'碗',calc:true},
+  {id:'broccoli',name:'青花菜（煮熟）',per100:1.1,g:100,unit:'碗',calc:true},
+  {id:'corn',name:'甜玉米',per100:0.9,g:80,unit:'份',calc:true},
+  {id:'asparagus',name:'蘆筍（煮熟）',per100:0.8,g:90,unit:'份',calc:false},
+  {id:'egg',name:'雞蛋',per100:0.5,g:50,unit:'顆',calc:true},
+  {id:'avocado',name:'酪梨',per100:0.3,g:70,unit:'份',calc:false},
+  {id:'carrot',name:'紅蘿蔔',per100:0.3,g:80,unit:'份',calc:false}
+];
+FOODS.forEach(f=>f.serv=+(f.per100*f.g/100).toFixed(2));
+const calcFoods=[{id:'caps',name:'小亮亮S',serv:CONFIG.CAPS_MG,unit:'顆',supp:true,max:4},...FOODS.filter(f=>f.calc)];
+const qty={};
+let saved=null;try{saved=JSON.parse(localStorage.getItem('lutein_qty')||'null');}catch(e){}
+const DEFAULT={broccoli:1,egg:2,romaine:0.5};
+calcFoods.forEach(f=>qty[f.id]=(saved&&saved[f.id]!=null)?saved[f.id]:(DEFAULT[f.id]||0));
+
+const list=document.getElementById('foodList');
+list.innerHTML=calcFoods.map(f=>`<div class="food${f.supp?' supp':''}"><div><b>${f.name}</b><small>${f.supp?`1 顆含葉黃素 ${f.serv} mg（包裝標示），每日最多 ${f.max} 顆`:`1 ${f.unit}約 ${f.g} g，約 ${f.serv} mg`}</small></div><div class="step"><button type="button" data-id="${f.id}" data-d="-1" aria-label="減少${f.name}">−</button><output id="o-${f.id}">0</output><button type="button" data-id="${f.id}" data-d="1" aria-label="增加${f.name}">+</button></div></div>`).join('');
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=calcFoods.find(x=>x.id===b.dataset.id);const step=(f.unit==='顆')?1:0.5;qty[f.id]=Math.max(0,Math.min(f.max||10,qty[f.id]+step*(+b.dataset.d)));if(f.supp)track('calc_add_caps');update();});
+
+// 花朵
+const fl=document.getElementById('flower');
+const N=20,cx=200,cy=200;
+let petals='';
+for(let i=0;i<N;i++){const a=i*360/N;petals+=`<g transform="rotate(${a} ${cx} ${cy})"><path class="petal" data-i="${i}" d="M${cx} ${cy-58} C ${cx-30} ${cy-95}, ${cx-24} ${cy-165}, ${cx} ${cy-178} C ${cx+24} ${cy-165}, ${cx+30} ${cy-95}, ${cx} ${cy-58} Z" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/></g>`;}
+fl.innerHTML=`${petals}<circle cx="${cx}" cy="${cy}" r="66" fill="#d9480f"/><circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="#f2a20c" stroke-width="5" stroke-dasharray="2 7"/><text id="fNum" x="${cx}" y="${cy+8}" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">0</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="16" fill="#ffe3c2">mg / 今日</text>`;
+{const a=(CONFIG.LOW/(CONFIG.TARGET/N)-0.5)*360/N*Math.PI/180;const mx=cx+186*Math.sin(a),my=cy-186*Math.cos(a);fl.insertAdjacentHTML('beforeend',`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="7" fill="#fff" stroke="#1f5e3b" stroke-width="3"/>`);}
+const petalEls=[...fl.querySelectorAll('.petal')];
+
+const verdictEl=document.getElementById('verdict');
+function update(){
+  let total=0;
+  calcFoods.forEach(f=>{total+=qty[f.id]*f.serv;document.getElementById('o-'+f.id).textContent=qty[f.id];});
+  total=Math.round(total*10)/10;
+  const lit=Math.min(N,Math.floor(total/(CONFIG.TARGET/N)+1e-9));
+  petalEls.forEach((p,i)=>{p.setAttribute('fill',i<lit?(i%2?'#f2a20c':'#ffb92e'):'rgba(255,255,255,.14)');});
+  document.getElementById('fNum').textContent=total;
+  document.getElementById('barTotal').textContent=total+' mg';
+  verdictEl.textContent= total===0?'還沒選食物，先從今天吃的早餐開始吧。':
+    total<CONFIG.LOW/2?`距離一般參考量 ${CONFIG.LOW}～${CONFIG.TARGET} mg 還差不少。外食族很常見，多加一碗深綠色蔬菜差很多。`:
+    total<CONFIG.LOW?`快到了！再差約 ${(CONFIG.LOW-total).toFixed(1)} mg 就到 ${CONFIG.LOW} mg。`:
+    total<=CONFIG.TARGET?`在一般參考量 ${CONFIG.LOW}～${CONFIG.TARGET} mg 範圍內，今天吃得很好！`:
+    total<=20?`已超過 ${CONFIG.TARGET} mg，今天很充足，不需要再額外多吃。`:
+    `已經吃得非常多了，不需要再增加，補充品請照包裝份量。`;
+  try{localStorage.setItem('lutein_qty',JSON.stringify(qty));}catch(e){}
+}
+const setAll=(o)=>{calcFoods.forEach(f=>qty[f.id]=o[f.id]||0);update();};
+document.getElementById('preset1').addEventListener('click',()=>setAll({egg:1,corn:1,romaine:0.5}));
+document.getElementById('preset2').addEventListener('click',()=>setAll({spinach:0.5,broccoli:1,egg:2,pumpkin:0.5,pistachio:1}));
+document.getElementById('preset3').addEventListener('click',()=>{setAll({egg:1,corn:1,romaine:0.5,caps:1});track('preset_caps');});
+document.getElementById('reset').addEventListener('click',()=>setAll({}));
+update();
+
+// 7 天打卡
+const HABITS=[
+  {id:'caps',name:'吃了小亮亮S',tip:'把小亮亮S 放在早餐桌或包包裡，固定時間吃比較不會忘。'},
+  {id:'veg',name:'吃了深綠色蔬菜',tip:'午餐便當多夾一份深綠色蔬菜，例如菠菜、地瓜葉、青花菜。'},
+  {id:'rest',name:'做了 3 次 20-20-20',tip:'打開下面的 20-20-20 計時器，讓它提醒你抬頭看遠方。'},
+  {id:'screen',name:'下班後螢幕不到 2 小時',tip:'睡前一小時放下手機，改成聽音樂或 Podcast。'},
+  {id:'sleep',name:'睡滿 7 小時',tip:'固定時間上床，讓眼睛也有完整的休息時間。'}
+];
+const SAMPLE={caps:[1,1,0,1,0,0,0],veg:[1,0,1,1,0,0,0],rest:[0,1,1,1,0,0,0],screen:[1,0,0,1,0,0,0],sleep:[1,1,0,1,0,0,0]};
+let hs=null,isSample=false;
+try{hs=JSON.parse(localStorage.getItem('lutein_habit')||'null');}catch(e){}
+if(!hs){hs=JSON.parse(JSON.stringify(SAMPLE));isSample=true;}
+HABITS.forEach(h=>{if(!Array.isArray(hs[h.id])||hs[h.id].length!==7)hs[h.id]=[0,0,0,0,0,0,0];});
+const hg=document.getElementById('hgrid');
+const hSample=document.getElementById('hSample');
+function renderHabit(){
+  hg.innerHTML=`<div class="hrow head"><span></span>${[1,2,3,4,5,6,7].map(d=>`<span>第${d}天</span>`).join('')}</div>`+
+    HABITS.map(h=>`<div class="hrow"><span class="hlabel">${h.name}</span>${hs[h.id].map((v,i)=>{const on=v?' on':'',jl=(v&&i>0&&hs[h.id][i-1])?' jl':'',jr=(v&&i<6&&hs[h.id][i+1])?' jr':'';return `<button type="button" class="hcell${on}${jl}${jr}" data-h="${h.id}" data-d="${i}" aria-pressed="${v?'true':'false'}" aria-label="${h.name} 第${i+1}天"></button>`}).join('')}</div>`).join('');
+  const counts=HABITS.map(h=>({h,n:hs[h.id].reduce((a,b)=>a+b,0)}));
+  const done=counts.reduce((a,c)=>a+c.n,0);
+  document.getElementById('rDone').textContent=done;
+  document.getElementById('rBar').style.width=(done/35*100).toFixed(1)+'%';
+  const sorted=[...counts].sort((a,b)=>b.n-a.n);
+  const best=sorted[0],worst=sorted[sorted.length-1];
+  document.getElementById('rBest').textContent=done===0?'還沒開始，今天就是第 1 天！':`做得最好：${best.h.name}（${best.n} 天）。最需要加油：${worst.h.name}（${worst.n} 天）。`;
+  document.getElementById('rTip').textContent=done===0?'從最簡單的一項開始，每天點一格就好。':'小建議：'+worst.h.tip;
+  hSample.hidden=!isSample;
+}
+hg.addEventListener('click',e=>{const b=e.target.closest('.hcell');if(!b)return;if(isSample){isSample=false;}const arr=hs[b.dataset.h];arr[+b.dataset.d]=arr[+b.dataset.d]?0:1;try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}track('habit_check');renderHabit();});
+document.getElementById('hClear').addEventListener('click',()=>{HABITS.forEach(h=>hs[h.id]=[0,0,0,0,0,0,0]);isSample=false;try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}renderHabit();});
+document.getElementById('rCopy').addEventListener('click',()=>{
+  const lines=HABITS.map(h=>`${h.name}：${hs[h.id].map(v=>v?'●':'○').join('')}（${hs[h.id].reduce((a,b)=>a+b,0)}/7）`);
+  const done=HABITS.reduce((a,h)=>a+hs[h.id].reduce((x,y)=>x+y,0),0);
+  const text=`我的 7 天護眼習慣：${done}/35 格\n`+lines.join('\n')+`\n一起來打卡：${location.href.split('#')[0]}#habit`;
+  const msg=document.getElementById('rCopied');
+  try{navigator.clipboard.writeText(text).then(()=>{msg.textContent='已複製，可以貼到 LINE 分享給朋友。';msg.hidden=false;},()=>{msg.textContent='這個瀏覽器不能自動複製，請直接截圖分享。';msg.hidden=false;});}catch(err){msg.textContent='這個瀏覽器不能自動複製，請直接截圖分享。';msg.hidden=false;}
+  track('habit_copy');
+});
+renderHabit();
+
+// 食物表
+const tb=document.getElementById('tbody');
+const max=Math.max(...FOODS.map(f=>f.per100));
+let sortK='per100',dir=-1,query='';
+function renderTable(){
+  const rows=FOODS.filter(f=>f.name.includes(query)).sort((a,b)=>sortK==='name'?dir*a.name.localeCompare(b.name,'zh-Hant'):dir*(a[sortK]-b[sortK]));
+  tb.innerHTML=rows.length?rows.map(f=>`<tr><td>${f.name}</td><td class="n">${f.per100}</td><td class="n">${f.serv}<span style="color:var(--mute);font-size:13px">／${f.g} g</span></td><td class="hide-s"><div class="meter"><i style="width:${(f.per100/max*100).toFixed(1)}%"></i></div></td></tr>`).join(''):`<tr><td colspan="4" style="color:var(--mute)">找不到這個食物，試試其他名稱。</td></tr>`;
+}
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim();renderTable();});
+document.querySelectorAll('th button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(sortK===k)dir=-dir;else{sortK=k;dir=k==='name'?1:-1;}renderTable();}));
+renderTable();
+
+// 計時器
+const ring=document.getElementById('ring');
+const R=92,C=2*Math.PI*R;
+ring.innerHTML=`<circle cx="110" cy="110" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="rArc" cx="110" cy="110" r="${R}" fill="none" stroke="var(--gold)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0" transform="rotate(-90 110 110)"/><text id="rTxt" x="110" y="122" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">20:00</text>`;
+const rArc=document.getElementById('rArc'),rTxt=document.getElementById('rTxt'),tmode=document.getElementById('tmode'),tStart=document.getElementById('tStart');
+let WORK=1200,REST=20,mode='work',left=WORK,timerId=null,actx=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=mode==='rest'?660:880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.4);}catch(e){}}
+function draw(){const total=mode==='work'?WORK:REST;rArc.setAttribute('stroke-dashoffset',(C*(1-left/total)).toFixed(1));rArc.setAttribute('stroke',mode==='work'?'var(--gold)':'#06c755');rTxt.textContent=fmt(left);tmode.textContent=mode==='work'?'專心工作中':'看向遠方，放鬆眼睛';}
+function tick(){left--;if(left<0){mode=mode==='work'?'rest':'work';left=mode==='work'?WORK:REST;beep();}draw();}
+tStart.addEventListener('click',()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}if(timerId){clearInterval(timerId);timerId=null;tStart.textContent='繼續';}else{timerId=setInterval(tick,1000);tStart.textContent='暫停';track('timer_start');}});
+document.getElementById('tReset').addEventListener('click',()=>{clearInterval(timerId);timerId=null;WORK=1200;mode='work';left=WORK;tStart.textContent='開始';draw();});
+document.getElementById('tDemo').addEventListener('click',()=>{clearInterval(timerId);timerId=null;WORK=10;REST=5;mode='work';left=WORK;tStart.textContent='開始';draw();tStart.click();});
+draw();
+}
+</script>
+</body>
+</html>
