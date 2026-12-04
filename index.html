@@ -177,7 +177,7 @@ footer p{max-width:900px}
         <p class="copied" id="rCopied" hidden>已複製，可以貼到 LINE 分享給朋友。</p>
       </aside>
     </div>
-    <p class="sample" id="hSample">目前顯示的是範例紀錄。<button type="button" id="hClear" class="linkbtn">清除，從第 1 天開始</button></p>
+    <p class="sample" id="hSample">紀錄只存在你自己的手機或電腦裡。<button type="button" id="hClear" class="linkbtn">清除紀錄，重新開始</button></p>
   </div>
 </section>
 
@@ -333,7 +333,7 @@ FOODS.forEach(f=>f.serv=+(f.per100*f.g/100).toFixed(2));
 const calcFoods=[{id:'caps',name:'小亮亮S',serv:CONFIG.CAPS_MG,unit:'顆',supp:true,max:4},...FOODS.filter(f=>f.calc)];
 const qty={};
 let saved=null;try{saved=JSON.parse(localStorage.getItem('lutein_qty')||'null');}catch(e){}
-const DEFAULT={broccoli:1,egg:2,romaine:0.5};
+const DEFAULT={};
 calcFoods.forEach(f=>qty[f.id]=(saved&&saved[f.id]!=null)?saved[f.id]:(DEFAULT[f.id]||0));
 
 const list=document.getElementById('foodList');
@@ -381,10 +381,9 @@ const HABITS=[
   {id:'screen',name:'下班後螢幕不到 2 小時',tip:'睡前一小時放下手機，改成聽音樂或 Podcast。'},
   {id:'sleep',name:'睡滿 7 小時',tip:'固定時間上床，讓眼睛也有完整的休息時間。'}
 ];
-const SAMPLE={caps:[1,1,0,1,0,0,0],veg:[1,0,1,1,0,0,0],rest:[0,1,1,1,0,0,0],screen:[1,0,0,1,0,0,0],sleep:[1,1,0,1,0,0,0]};
-let hs=null,isSample=false;
+let hs=null;
 try{hs=JSON.parse(localStorage.getItem('lutein_habit')||'null');}catch(e){}
-if(!hs){hs=JSON.parse(JSON.stringify(SAMPLE));isSample=true;}
+if(!hs){hs={};}
 HABITS.forEach(h=>{if(!Array.isArray(hs[h.id])||hs[h.id].length!==7)hs[h.id]=[0,0,0,0,0,0,0];});
 const hg=document.getElementById('hgrid');
 const hSample=document.getElementById('hSample');
@@ -399,10 +398,9 @@ function renderHabit(){
   const best=sorted[0],worst=sorted[sorted.length-1];
   document.getElementById('rBest').textContent=done===0?'還沒開始，今天就是第 1 天！':`做得最好：${best.h.name}（${best.n} 天）。最需要加油：${worst.h.name}（${worst.n} 天）。`;
   document.getElementById('rTip').textContent=done===0?'從最簡單的一項開始，每天點一格就好。':'小建議：'+worst.h.tip;
-  hSample.hidden=!isSample;
 }
-hg.addEventListener('click',e=>{const b=e.target.closest('.hcell');if(!b)return;if(isSample){isSample=false;}const arr=hs[b.dataset.h];arr[+b.dataset.d]=arr[+b.dataset.d]?0:1;try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}track('habit_check');renderHabit();});
-document.getElementById('hClear').addEventListener('click',()=>{HABITS.forEach(h=>hs[h.id]=[0,0,0,0,0,0,0]);isSample=false;try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}renderHabit();});
+hg.addEventListener('click',e=>{const b=e.target.closest('.hcell');if(!b)return;const arr=hs[b.dataset.h];arr[+b.dataset.d]=arr[+b.dataset.d]?0:1;try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}track('habit_check');renderHabit();});
+{const hc=document.getElementById('hClear');let armed=null;hc.addEventListener('click',()=>{if(!armed){hc.textContent='再按一次確認清除';armed=setTimeout(()=>{armed=null;hc.textContent='清除紀錄，重新開始';},4000);return;}clearTimeout(armed);armed=null;hc.textContent='清除紀錄，重新開始';HABITS.forEach(h=>hs[h.id]=[0,0,0,0,0,0,0]);try{localStorage.setItem('lutein_habit',JSON.stringify(hs));}catch(err){}track('habit_clear');renderHabit();});}
 document.getElementById('rCopy').addEventListener('click',()=>{
   const lines=HABITS.map(h=>`${h.name}：${hs[h.id].map(v=>v?'●':'○').join('')}（${hs[h.id].reduce((a,b)=>a+b,0)}/7）`);
   const done=HABITS.reduce((a,h)=>a+hs[h.id].reduce((x,y)=>x+y,0),0);
